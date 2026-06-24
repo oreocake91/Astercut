@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: astercut-licencias
+    runtime: python
+    plan: starter
+    buildCommand: ""
+    startCommand: python outputs/license_server.py serve
+    envVars:
+      - key: LICENSE_DB_PATH
+        value: /var/data/licencias.db
+    disk:
+      name: astercut-licencias-data
+      mountPath: /var/data
+      sizeGB: 1
